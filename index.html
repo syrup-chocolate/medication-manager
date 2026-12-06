@@ -2,366 +2,786 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>おくすり＆通院・血圧手帳</title>
   <style>
     :root {
-      --bg: #f4f7f9;
+      --bg: #f5f7f8;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #0f766e;
-      --primary-soft: #ccfbf1;
-      --accent: #2563eb;
-      --accent-soft: #dbeafe;
-      --warn: #d97706;
-      --warn-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --teal: #179b8d;
+      --teal-soft: #eff9f8;
+      --teal-border: #c7e8e4;
+      --morning-bg: #fdf5ea;
+      --evening-bg: #f2f0fb;
+      --evening-btn: #169a8c;
+      --bp-bg: #fdf4f7;
+      --bp-accent: #d6336c;
+      --bp-pill: #5b5ce6;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --bp: #db2777;
-      --bp-soft: #fce7f3;
-      --prn: #7c3aed;
-      --prn-soft: #ede9fe;
-      --border: #e5e7eb;
-      --radius: 14px;
+      --border: #e2e8f0;
+      --radius: 13px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.35;
+      padding-bottom: 28px;
     }
 
+    /* ヘッダー＆タブ（コンパクト化） */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
-    .header-inner {
-      max-width: 980px;
+    .app-bar {
+      max-width: 520px;
       margin: 0 auto;
+      padding: 8px 14px 4px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
     }
 
-    h1 {
+    .app-title {
       margin: 0;
-      font-size: 1.15rem;
-      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
-    .alert-pill {
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
+    .icon-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 999px;
     }
 
-    main {
-      max-width: 980px;
-      margin: 16px auto 48px;
-      padding: 0 14px;
-      display: grid;
-      gap: 16px;
+    .icon-btn:active {
+      background: #f1f5f9;
     }
 
+    .tab-bar {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 6px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 6px 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.15;
+    }
+
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    .tab-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* メイン領域 */
+    main {
+      max-width: 520px;
+      margin: 8px auto 0;
+      padding: 0 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .view-section {
+      display: none;
+      gap: 10px;
+    }
+
+    .view-section.active {
+      display: grid;
+    }
+
+    .alert-banner {
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 朝・夜の服薬カード（コンパクト） */
+    .dose-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .dose-header {
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dose-header.morning {
+      background: var(--morning-bg);
+    }
+
+    .dose-header.evening {
+      background: var(--evening-bg);
+    }
+
+    .dose-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .dose-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bulk-btn {
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .bulk-btn.check-all {
+      background: var(--evening-btn);
+      border-color: var(--evening-btn);
+      color: #fff;
+    }
+
+    .dose-body {
+      padding: 8px 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .med-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .med-item.checked {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .med-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 1.8px solid #cbd5e1;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .med-item.checked .chk-box {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .med-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .med-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .stock-pill {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .stock-pill.low {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* 血圧クイック入力（コンパクト） */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 5px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--bp-accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .bp-box {
+      background: var(--bp-bg);
+      border: 1px solid #f7dce6;
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .bp-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bp-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 60px;
+    }
+
+    .period-pills {
+      display: flex;
+      gap: 5px;
+    }
+
+    .period-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .period-pill.active {
+      background: var(--bp-pill);
+      border-color: var(--bp-pill);
+      color: #fff;
+    }
+
+    .time-pill-input {
+      width: auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #f2cdd9;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .now-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .bp-nums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .bp-num-field {
+      background: #fff;
+      border: 1px solid #f2cdd9;
+      border-radius: 9px;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .bp-num-field span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .bp-num-field input {
+      width: 100%;
+      border: none;
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      padding: 0;
+      background: transparent;
+      outline: none;
+    }
+
+    /* 汎用カード・フォーム・カレンダー */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      padding: 11px;
     }
 
-    .card-title {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-    }
-
-    .med-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #fafafa;
-    }
-
-    .med-row label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      flex: 1;
-    }
-
-    .stock-badge {
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .stock-badge.low {
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    button {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    button.danger {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: #fff5f5;
-    }
-
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 7px 9px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-family: inherit;
+      background: #fff;
     }
 
-    .form-row {
+    .btn-primary {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: var(--danger);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+    }
+
+    .cal-nav {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 3px;
     }
 
     .cal-dow {
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 0;
+      color: var(--muted);
+      padding-bottom: 2px;
     }
 
     .cal-day {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      min-height: 74px;
-      padding: 5px;
+      border-radius: 7px;
+      min-height: 46px;
+      padding: 3px;
       background: #fff;
       cursor: pointer;
-      text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 1px;
     }
 
     .cal-day.empty {
-      background: #f9fafb;
+      background: #f8fafc;
+      border-color: transparent;
       cursor: default;
     }
 
     .cal-day.selected {
-      outline: 2px solid var(--primary);
+      border: 1.8px solid var(--teal);
+      background: var(--teal-soft);
     }
 
     .day-num {
-      font-size: 0.82rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .dot-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+    }
+
+    .badge-mini {
+      font-size: 0.56rem;
+      padding: 0 3px;
+      border-radius: 3px;
       font-weight: 700;
     }
 
-    .mini-tag {
-      font-size: 0.68rem;
-      padding: 1px 5px;
-      border-radius: 6px;
-      display: inline-block;
-      line-height: 1.3;
-    }
+    .b-done { background: #ccfbf1; color: #0f766e; }
+    .b-part { background: #fef3c7; color: #b45309; }
+    .b-prn  { background: #ede9fe; color: #6d28d9; }
+    .b-hosp { background: #dbeafe; color: #1d4ed8; }
+    .b-bp   { background: #fce7f3; color: #be185d; }
 
-    .tag-done { background: var(--primary-soft); color: var(--primary); }
-    .tag-part { background: var(--warn-soft); color: var(--warn); }
-    .tag-prn { background: var(--prn-soft); color: var(--prn); }
-    .tag-hosp { background: var(--accent-soft); color: var(--accent); }
-    .tag-bp { background: var(--bp-soft); color: var(--bp); }
-
-    .log-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+    .list-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 6px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
     }
 
-    .muted { color: var(--muted); font-size: 0.82rem; }
+    .muted {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .avg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .avg-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .avg-card strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-top: 1px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <h1>おくすり＆通院・血圧手帳</h1>
-      <div id="lowStockAlert" class="alert-pill" style="display:none;"></div>
+    <div class="app-bar">
+      <h1 class="app-title">おくすり＆通院・血圧手帳</h1>
+      <button class="icon-btn" onclick="switchTab('meds')" title="薬・在庫設定" aria-label="薬・在庫設定">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </div>
+
+    <nav class="tab-bar">
+      <button class="tab-btn active" id="tab-today" onclick="switchTab('today')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>今日・カレンダー</span>
+      </button>
+      <button class="tab-btn" id="tab-meds" onclick="switchTab('meds')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        </svg>
+        <span>薬・在庫管理</span>
+      </button>
+      <button class="tab-btn" id="tab-bp" onclick="switchTab('bp')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>血圧履歴</span>
+      </button>
+      <button class="tab-btn" id="tab-hosp" onclick="switchTab('hosp')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+          <circle cx="20" cy="10" r="2"></circle>
+        </svg>
+        <span>病院の予定</span>
+      </button>
+    </nav>
   </header>
 
   <main>
-    <!-- 今日の服薬＆血圧 -->
-    <section class="grid-2">
-      <div class="card">
-        <h2 class="card-title">
-          <span>今日の服薬チェック（<span id="todayLabel"></span>）</span>
-        </h2>
-        <div id="todayMedArea"></div>
+    <div id="lowStockBanner" class="alert-banner" style="display:none;"></div>
+
+    <!-- タブ1: 今日・カレンダー -->
+    <section id="view-today" class="view-section active">
+      <div id="dateSwitchBar" style="display:none; align-items:center; justify-content:space-between; padding:0 2px;">
+        <span style="font-size:0.78rem; font-weight:800; color:var(--muted);" id="activeDateHeading"></span>
+        <button type="button" class="now-btn" onclick="selectDate(todayStr())">今日に戻る</button>
       </div>
 
-      <div class="card">
-        <h2 class="card-title"><span>血圧記録を追加</span></h2>
-        <div class="form-row">
-          <div>
-            <label class="muted">日付</label>
-            <input type="date" id="bpDate" />
+      <!-- 朝・夜の服薬カード -->
+      <div id="doseBlocksArea" style="display:grid; gap:9px;"></div>
+
+      <!-- 血圧クイック入力 -->
+      <div>
+        <div class="section-head">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d6336c" stroke-width="2.2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>血圧の記録（朝・昼・夜 / 測定時間）</span>
+          </h2>
+          <button type="button" class="link-btn" onclick="switchTab('bp')">血圧履歴・平均を見る &gt;</button>
+        </div>
+
+        <div class="bp-box">
+          <div class="bp-row">
+            <span class="bp-label">時間帯:</span>
+            <div class="period-pills" id="bpPeriodPills">
+              <button type="button" class="period-pill" data-p="朝" onclick="setBpPeriod('朝')">朝</button>
+              <button type="button" class="period-pill" data-p="昼" onclick="setBpPeriod('昼')">昼</button>
+              <button type="button" class="period-pill active" data-p="夜" onclick="setBpPeriod('夜')">夜</button>
+            </div>
           </div>
-          <div>
-            <label class="muted">時間帯</label>
-            <select id="bpPeriod">
-              <option value="朝">朝</option>
-              <option value="昼">昼</option>
-              <option value="夜">夜</option>
-            </select>
+
+          <div class="bp-row">
+            <span class="bp-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>測定時間:</span>
+            </span>
+            <input type="time" id="bpTime" class="time-pill-input" />
+            <button type="button" class="now-btn" onclick="setBpNow()">現在時刻</button>
           </div>
-          <div>
-            <label class="muted">測定時刻</label>
-            <input type="time" id="bpTime" />
+
+          <div class="bp-nums">
+            <div class="bp-num-field">
+              <span>SYS</span>
+              <input type="number" id="bpSys" placeholder="120" inputmode="numeric" />
+            </div>
+            <div class="bp-num-field">
+              <span>DIA</span>
+              <input type="number" id="bpDia" placeholder="80" inputmode="numeric" />
+            </div>
+            <div class="bp-num-field">
+              <span>脈拍</span>
+              <input type="number" id="bpPulse" placeholder="68" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="bpMemo" placeholder="メモ（任意）" style="background:#fff;" />
+            <button type="button" class="btn-primary" style="width:auto; white-space:nowrap; padding:6px 12px;" onclick="addBpRecord()">保存</button>
           </div>
         </div>
-        <div class="form-row">
-          <div>
-            <label class="muted">最高血圧 (mmHg)</label>
-            <input type="number" id="bpSys" placeholder="120" />
-          </div>
-          <div>
-            <label class="muted">最低血圧 (mmHg)</label>
-            <input type="number" id="bpDia" placeholder="80" />
-          </div>
-          <div>
-            <label class="muted">脈拍 (bpm)</label>
-            <input type="number" id="bpPulse" placeholder="68" />
-          </div>
-        </div>
-        <div style="margin-bottom:10px;">
-          <input type="text" id="bpMemo" placeholder="体調・メモ（任意）" />
-        </div>
-        <button class="primary" onclick="addBpRecord()">血圧を保存</button>
-        <div id="bpSummaryArea" class="muted" style="margin-top:10px;"></div>
       </div>
-    </section>
 
-    <!-- カレンダー＆選択日の詳細 -->
-    <section class="card">
-      <div class="cal-header">
-        <button onclick="moveMonth(-1)">＜ 前月</button>
-        <h2 id="calMonthTitle" style="margin:0; font-size:1rem;"></h2>
-        <button onclick="moveMonth(1)">翌月 ＞</button>
-      </div>
-      <div class="cal-grid" id="calGrid"></div>
-    </section>
-
-    <section class="grid-2">
+      <!-- カレンダー -->
       <div class="card">
-        <h2 class="card-title">
-          <span>選択日の記録（<span id="selectedDateLabel"></span>）</span>
-        </h2>
-        <div id="selectedDayMeds"></div>
+        <div class="cal-header">
+          <button type="button" class="cal-nav" onclick="moveMonth(-1)">＜ 前月</button>
+          <strong id="calMonthTitle" style="font-size:0.86rem;"></strong>
+          <button type="button" class="cal-nav" onclick="moveMonth(1)">翌月 ＞</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
 
-        <h3 style="font-size:0.92rem; margin:12px 0 6px;">頓服薬（鎮痛剤など）を記録</h3>
-        <div class="form-row">
+      <!-- 頓服記録（コンパクト） -->
+      <div class="card">
+        <h3>頓服薬の記録（<span id="prnDateLabel"></span>）</h3>
+        <div class="form-grid-2">
           <select id="prnMedSelect"></select>
           <input type="time" id="prnTime" />
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
           <input type="text" id="prnSymptom" placeholder="症状・メモ（例: 頭痛）" />
+          <button type="button" class="btn-primary" style="width:auto; white-space:nowrap; padding:6px 12px;" onclick="addPrnLog()">追加</button>
         </div>
-        <button onclick="addPrnLog()">頓服を記録</button>
-        <div id="selectedDayPrnList" style="margin-top:8px;"></div>
-
-        <h3 style="font-size:0.92rem; margin:12px 0 6px;">この日の血圧記録</h3>
-        <div id="selectedDayBpList"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title"><span>病院の予定</span></h2>
-        <div class="form-row">
-          <input type="date" id="hospDate" />
-          <input type="time" id="hospTime" />
-          <input type="text" id="hospName" placeholder="病院名・診療科" />
-        </div>
-        <div style="margin-bottom:8px;">
-          <input type="text" id="hospNote" placeholder="質問メモ・持ち物（お薬手帳など）" />
-        </div>
-        <button class="primary" onclick="addHospitalEvent()">予定を追加</button>
-        <div id="hospitalList" style="margin-top:12px;"></div>
+        <div id="selectedDayPrnList"></div>
       </div>
     </section>
 
-    <!-- 薬の名称・錠数・在庫の編集 -->
-    <section class="card">
-      <h2 class="card-title"><span>薬の名前・服用錠数・在庫管理</span></h2>
-      <div id="medConfigArea"></div>
+    <!-- タブ2: 薬・在庫管理 -->
+    <section id="view-meds" class="view-section">
+      <div class="card">
+        <h3>登録中の薬・服用量・在庫数</h3>
+        <div id="medConfigArea"></div>
+      </div>
+
+      <div class="card">
+        <h3>新しい薬を追加</h3>
+        <div class="form-grid-2">
+          <input type="text" id="newMedName" placeholder="薬の名前（例: 薬E）" />
+          <select id="newMedType">
+            <option value="regular">定期薬（朝・夜）</option>
+            <option value="prn">頓服薬</option>
+          </select>
+        </div>
+        <div class="form-grid-3">
+          <input type="number" id="newMedMorning" min="0" value="1" placeholder="朝（錠）" />
+          <input type="number" id="newMedEvening" min="0" value="0" placeholder="夜（錠）" />
+          <input type="number" id="newMedStock" min="0" value="30" placeholder="在庫数" />
+        </div>
+        <button type="button" class="btn-primary" onclick="addNewMed()">薬を追加する</button>
+      </div>
+    </section>
+
+    <!-- タブ3: 血圧履歴 -->
+    <section id="view-bp" class="view-section">
+      <div class="card">
+        <h3>時間帯別の平均血圧</h3>
+        <div class="avg-grid" id="bpAvgGrid"></div>
+        <h3>記録一覧</h3>
+        <div id="bpHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- タブ4: 病院の予定 -->
+    <section id="view-hosp" class="view-section">
+      <div class="card">
+        <h3>通院予定を追加</h3>
+        <div class="form-grid-2">
+          <input type="date" id="hospDate" />
+          <input type="time" id="hospTime" value="09:30" />
+        </div>
+        <div style="margin-bottom:6px;">
+          <input type="text" id="hospName" placeholder="病院名・診療科" />
+        </div>
+        <div style="margin-bottom:6px;">
+          <input type="text" id="hospNote" placeholder="持ち物・質問メモ（お薬手帳など）" />
+        </div>
+        <button type="button" class="btn-primary" onclick="addHospitalEvent()">予定を登録</button>
+      </div>
+
+      <div class="card">
+        <h3>予定一覧</h3>
+        <div id="hospitalList"></div>
+      </div>
     </section>
   </main>
 
@@ -370,10 +790,7 @@
 
     function todayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function nowTimeStr() {
@@ -385,22 +802,23 @@
       return {
         meds: [
           { id: "medA", name: "薬A", morningDose: 1, eveningDose: 1, stock: 30, threshold: 7, isPrn: false },
-          { id: "medB", name: "薬B", morningDose: 1, eveningDose: 0, stock: 30, threshold: 7, isPrn: false },
-          { id: "medC", name: "薬C", morningDose: 1, eveningDose: 0, stock: 30, threshold: 7, isPrn: false },
-          { id: "medD", name: "薬D", morningDose: 0, eveningDose: 1, stock: 30, threshold: 7, isPrn: false },
+          { id: "medB", name: "薬B", morningDose: 1, eveningDose: 0, stock: 14, threshold: 7, isPrn: false },
+          { id: "medC", name: "薬C", morningDose: 1, eveningDose: 0, stock: 14, threshold: 7, isPrn: false },
+          { id: "medD", name: "薬D", morningDose: 0, eveningDose: 1, stock: 16, threshold: 7, isPrn: false },
           { id: "prn1", name: "鎮痛剤", morningDose: 0, eveningDose: 0, stock: 20, threshold: 5, isPrn: true }
         ],
-        taken: {},     // { "YYYY-MM-DD": { morning: { medA: true }, evening: { medA: true } } }
-        prnLogs: [],   // { id, date, time, medId, symptom }
-        bpLogs: [],    // { id, date, period, time, sys, dia, pulse, memo }
-        hospitals: []  // { id, date, time, name, note }
+        taken: {},
+        prnLogs: [],
+        bpLogs: [],
+        hospitals: []
       };
     }
 
     let state = loadState();
+    let selectedDate = todayStr();
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
-    let selectedDate = todayStr();
+    let currentBpPeriod = "夜";
 
     function loadState() {
       try {
@@ -415,6 +833,15 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const btn = document.getElementById("tab-" + tabName);
+      const sec = document.getElementById("view-" + tabName);
+      if (btn) btn.classList.add("active");
+      if (sec) sec.classList.add("active");
     }
 
     function adjustStock(medId, delta) {
@@ -432,8 +859,8 @@
       if (!state.taken[dateStr]) state.taken[dateStr] = { morning: {}, evening: {} };
       if (!state.taken[dateStr][period]) state.taken[dateStr][period] = {};
 
-      const current = !!state.taken[dateStr][period][medId];
-      if (!current) {
+      const isChecked = !!state.taken[dateStr][period][medId];
+      if (!isChecked) {
         state.taken[dateStr][period][medId] = true;
         adjustStock(medId, -dose);
       } else {
@@ -443,8 +870,75 @@
       saveState();
     }
 
+    function toggleBulkDose(dateStr, period, checkAll) {
+      const field = period === "morning" ? "morningDose" : "eveningDose";
+      const targets = state.meds.filter(m => !m.isPrn && Number(m[field] || 0) > 0);
+      if (!state.taken[dateStr]) state.taken[dateStr] = { morning: {}, evening: {} };
+      if (!state.taken[dateStr][period]) state.taken[dateStr][period] = {};
+
+      targets.forEach(med => {
+        const dose = Number(med[field] || 0);
+        const current = !!state.taken[dateStr][period][med.id];
+        if (checkAll && !current) {
+          state.taken[dateStr][period][med.id] = true;
+          adjustStock(med.id, -dose);
+        } else if (!checkAll && current) {
+          delete state.taken[dateStr][period][med.id];
+          adjustStock(med.id, dose);
+        }
+      });
+      saveState();
+    }
+
+    function setBpPeriod(period) {
+      currentBpPeriod = period;
+      document.querySelectorAll("#bpPeriodPills .period-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.p === period);
+      });
+    }
+
+    function setBpNow() {
+      document.getElementById("bpTime").value = nowTimeStr();
+    }
+
+    function addBpRecord() {
+      const sys = Number(document.getElementById("bpSys").value);
+      const dia = Number(document.getElementById("bpDia").value);
+      const pulse = document.getElementById("bpPulse").value ? Number(document.getElementById("bpPulse").value) : null;
+      const time = document.getElementById("bpTime").value || nowTimeStr();
+      const memo = document.getElementById("bpMemo").value.trim();
+
+      if (!sys || !dia) {
+        alert("最高血圧（SYS）と最低血圧（DIA）を入力してください。");
+        return;
+      }
+
+      state.bpLogs.push({
+        id: "bp_" + Date.now(),
+        date: selectedDate,
+        period: currentBpPeriod,
+        time,
+        sys,
+        dia,
+        pulse,
+        memo
+      });
+
+      document.getElementById("bpSys").value = "";
+      document.getElementById("bpDia").value = "";
+      document.getElementById("bpPulse").value = "";
+      document.getElementById("bpMemo").value = "";
+      saveState();
+    }
+
+    function deleteBpRecord(id) {
+      state.bpLogs = state.bpLogs.filter(b => b.id !== id);
+      saveState();
+    }
+
     function addPrnLog() {
       const medId = document.getElementById("prnMedSelect").value;
+      if (!medId) return;
       const time = document.getElementById("prnTime").value || nowTimeStr();
       const symptom = document.getElementById("prnSymptom").value.trim();
       state.prnLogs.push({
@@ -462,46 +956,8 @@
     function deletePrnLog(id) {
       const idx = state.prnLogs.findIndex(x => x.id === id);
       if (idx === -1) return;
-      const item = state.prnLogs[idx];
-      adjustStock(item.medId, 1);
+      adjustStock(state.prnLogs[idx].medId, 1);
       state.prnLogs.splice(idx, 1);
-      saveState();
-    }
-
-    function addBpRecord() {
-      const date = document.getElementById("bpDate").value || todayStr();
-      const period = document.getElementById("bpPeriod").value;
-      const time = document.getElementById("bpTime").value || nowTimeStr();
-      const sys = Number(document.getElementById("bpSys").value);
-      const dia = Number(document.getElementById("bpDia").value);
-      const pulse = document.getElementById("bpPulse").value ? Number(document.getElementById("bpPulse").value) : null;
-      const memo = document.getElementById("bpMemo").value.trim();
-
-      if (!sys || !dia) {
-        alert("最高血圧と最低血圧を入力してください。");
-        return;
-      }
-
-      state.bpLogs.push({
-        id: "bp_" + Date.now(),
-        date,
-        period,
-        time,
-        sys,
-        dia,
-        pulse,
-        memo
-      });
-      document.getElementById("bpSys").value = "";
-      document.getElementById("bpDia").value = "";
-      document.getElementById("bpPulse").value = "";
-      document.getElementById("bpMemo").value = "";
-      selectedDate = date;
-      saveState();
-    }
-
-    function deleteBpRecord(id) {
-      state.bpLogs = state.bpLogs.filter(x => x.id !== id);
       saveState();
     }
 
@@ -514,31 +970,55 @@
         alert("病院名・診療科を入力してください。");
         return;
       }
-      state.hospitals.push({
-        id: "hosp_" + Date.now(),
-        date,
-        time,
-        name,
-        note
-      });
+      state.hospitals.push({ id: "hosp_" + Date.now(), date, time, name, note });
       document.getElementById("hospName").value = "";
       document.getElementById("hospNote").value = "";
       saveState();
     }
 
     function deleteHospitalEvent(id) {
-      state.hospitals = state.hospitals.filter(x => x.id !== id);
+      state.hospitals = state.hospitals.filter(h => h.id !== id);
       saveState();
     }
 
-    function updateMedField(id, field, value) {
+    function updateMedField(id, field, val) {
       const med = state.meds.find(m => m.id === id);
       if (!med) return;
       if (field === "name") {
-        med.name = value;
+        med.name = val;
       } else {
-        med[field] = Math.max(0, Number(value || 0));
+        med[field] = Math.max(0, Number(val || 0));
       }
+      saveState();
+    }
+
+    function addNewMed() {
+      const name = document.getElementById("newMedName").value.trim();
+      if (!name) {
+        alert("薬の名前を入力してください。");
+        return;
+      }
+      const isPrn = document.getElementById("newMedType").value === "prn";
+      const morningDose = isPrn ? 0 : Math.max(0, Number(document.getElementById("newMedMorning").value || 0));
+      const eveningDose = isPrn ? 0 : Math.max(0, Number(document.getElementById("newMedEvening").value || 0));
+      const stock = Math.max(0, Number(document.getElementById("newMedStock").value || 0));
+
+      state.meds.push({
+        id: "med_" + Date.now(),
+        name,
+        morningDose,
+        eveningDose,
+        stock,
+        threshold: 7,
+        isPrn
+      });
+      document.getElementById("newMedName").value = "";
+      saveState();
+    }
+
+    function deleteMed(id) {
+      if (!confirm("この薬をリストから削除しますか？")) return;
+      state.meds = state.meds.filter(m => m.id !== id);
       saveState();
     }
 
@@ -549,38 +1029,107 @@
       renderCalendar();
     }
 
-    function renderDoseList(container, dateStr) {
-      const dayTaken = state.taken[dateStr] || { morning: {}, evening: {} };
+    function selectDate(ds) {
+      selectedDate = ds;
+      renderAll();
+    }
+
+    function renderDoseBlocks() {
+      const dayTaken = state.taken[selectedDate] || { morning: {}, evening: {} };
       const groups = [
-        { key: "morning", label: "朝（朝食後）", field: "morningDose" },
-        { key: "evening", label: "夜（夕食後）", field: "eveningDose" }
+        {
+          key: "morning",
+          label: "朝（朝食後）",
+          field: "morningDose",
+          bulkLabel: "朝をまとめてチェック",
+          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>`
+        },
+        {
+          key: "evening",
+          label: "夜（夕食後）",
+          field: "eveningDose",
+          bulkLabel: "夜をまとめてチェック",
+          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5b50d6" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`
+        }
       ];
 
-      let html = "";
-      groups.forEach(g => {
-        const targets = state.meds.filter(m => !m.isPrn && Number(m[g.field] || 0) > 0);
-        html += `<div style="margin-bottom:10px;"><div class="muted" style="font-weight:700; margin-bottom:4px;">${g.label}</div>`;
-        targets.forEach(m => {
+      const html = groups.map(g => {
+        const meds = state.meds.filter(m => !m.isPrn && Number(m[g.field] || 0) > 0);
+        const doneCount = meds.filter(m => dayTaken[g.key] && dayTaken[g.key][m.id]).length;
+        const allDone = meds.length > 0 && doneCount === meds.length;
+
+        const itemsHtml = meds.map(m => {
           const checked = !!(dayTaken[g.key] && dayTaken[g.key][m.id]);
-          const isLow = m.stock <= m.threshold;
-          html += `
-            <div class="med-row">
-              <label>
-                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleDose('${dateStr}', '${g.key}', '${m.id}')" />
-                <span>${escapeHtml(m.name)}（${m[g.field]}錠）</span>
-              </label>
-              <span class="stock-badge ${isLow ? "low" : ""}">残${m.stock}錠</span>
+          const isLow = Number(m.stock) <= Number(m.threshold);
+          return `
+            <div class="med-item ${checked ? "checked" : ""}" onclick="toggleDose('${selectedDate}', '${g.key}', '${m.id}')">
+              <div class="med-left">
+                <div class="chk-box">
+                  ${checked ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                </div>
+                <div>
+                  <div class="med-name">${escapeHtml(m.name)}</div>
+                  <div class="med-sub">1回 ${m[g.field]}錠</div>
+                </div>
+              </div>
+              <span class="stock-pill ${isLow ? "low" : ""}">残 ${m.stock}錠</span>
             </div>
           `;
-        });
-        html += `</div>`;
-      });
-      container.innerHTML = html;
+        }).join("");
+
+        return `
+          <div class="dose-card">
+            <div class="dose-header ${g.key}">
+              <div class="dose-title-wrap">
+                ${g.icon}
+                <span>${g.label}</span>
+                <span class="dose-count">(${doneCount}/${meds.length})</span>
+              </div>
+              ${allDone
+                ? `<button type="button" class="bulk-btn" onclick="toggleBulkDose('${selectedDate}', '${g.key}', false)">すべて解除</button>`
+                : `<button type="button" class="bulk-btn check-all" onclick="toggleBulkDose('${selectedDate}', '${g.key}', true)">${g.bulkLabel}</button>`
+              }
+            </div>
+            <div class="dose-body">${itemsHtml || `<div class="muted">設定された薬はありません</div>`}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("doseBlocksArea").innerHTML = html;
+    }
+
+    function renderPrnAndCalendar() {
+      const isToday = selectedDate === todayStr();
+      const bar = document.getElementById("dateSwitchBar");
+      bar.style.display = isToday ? "none" : "flex";
+      document.getElementById("activeDateHeading").textContent = `選択日: ${selectedDate}`;
+      document.getElementById("prnDateLabel").textContent = selectedDate;
+
+      const prnSelect = document.getElementById("prnMedSelect");
+      const prnMeds = state.meds.filter(m => m.isPrn);
+      prnSelect.innerHTML = prnMeds.map(m => `<option value="${m.id}">${escapeHtml(m.name)}（残${m.stock}錠）</option>`).join("");
+
+      const prnList = state.prnLogs.filter(p => p.date === selectedDate);
+      document.getElementById("selectedDayPrnList").innerHTML = prnList.length
+        ? prnList.map(p => {
+            const med = state.meds.find(m => m.id === p.medId);
+            return `
+              <div class="list-row">
+                <div>
+                  <strong>${p.time}</strong> ${escapeHtml(med ? med.name : "頓服")}
+                  ${p.symptom ? `<span class="muted">（${escapeHtml(p.symptom)}）</span>` : ""}
+                </div>
+                <button type="button" class="btn-danger" onclick="deletePrnLog('${p.id}')">削除</button>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">頓服記録なし</div>`;
+
+      renderCalendar();
     }
 
     function renderCalendar() {
       document.getElementById("calMonthTitle").textContent = `${viewYear}年 ${viewMonth + 1}月`;
-      const grid = document.getElementById("calGrid");
       const dows = ["日", "月", "火", "水", "木", "金", "土"];
       let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
 
@@ -591,182 +1140,131 @@
         html += `<div class="cal-day empty"></div>`;
       }
 
+      const morningMeds = state.meds.filter(m => !m.isPrn && m.morningDose > 0);
+      const eveningMeds = state.meds.filter(m => !m.isPrn && m.eveningDose > 0);
+
       for (let day = 1; day <= lastDate; day++) {
         const ds = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const isSelected = ds === selectedDate ? "selected" : "";
         const dayTaken = state.taken[ds] || { morning: {}, evening: {} };
-
-        const morningMeds = state.meds.filter(m => !m.isPrn && m.morningDose > 0);
-        const eveningMeds = state.meds.filter(m => !m.isPrn && m.eveningDose > 0);
         const mDone = morningMeds.length > 0 && morningMeds.every(m => dayTaken.morning && dayTaken.morning[m.id]);
         const eDone = eveningMeds.length > 0 && eveningMeds.every(m => dayTaken.evening && dayTaken.evening[m.id]);
-
         const hasPrn = state.prnLogs.some(p => p.date === ds);
         const hasHosp = state.hospitals.some(h => h.date === ds);
         const hasBp = state.bpLogs.some(b => b.date === ds);
 
-        let badges = "";
-        if (mDone && eDone) {
-          badges += `<span class="mini-tag tag-done">朝・夜済</span>`;
-        } else if (mDone || eDone) {
-          badges += `<span class="mini-tag tag-part">${mDone ? "朝済" : "夜済"}</span>`;
-        }
-        if (hasPrn) badges += `<span class="mini-tag tag-prn">頓服</span>`;
-        if (hasHosp) badges += `<span class="mini-tag tag-hosp">通院</span>`;
-        if (hasBp) badges += `<span class="mini-tag tag-bp">血圧</span>`;
+        let tags = "";
+        if (mDone && eDone) tags += `<span class="badge-mini b-done">朝夜</span>`;
+        else if (mDone || eDone) tags += `<span class="badge-mini b-part">${mDone ? "朝" : "夜"}</span>`;
+        if (hasBp) tags += `<span class="badge-mini b-bp">血圧</span>`;
+        if (hasPrn) tags += `<span class="badge-mini b-prn">頓服</span>`;
+        if (hasHosp) tags += `<span class="badge-mini b-hosp">通院</span>`;
 
         html += `
-          <div class="cal-day ${isSelected}" onclick="selectDate('${ds}')">
+          <div class="cal-day ${ds === selectedDate ? "selected" : ""}" onclick="selectDate('${ds}')">
             <span class="day-num">${day}</span>
-            ${badges}
+            <div class="dot-row">${tags}</div>
           </div>
         `;
       }
-      grid.innerHTML = html;
-    }
-
-    function selectDate(ds) {
-      selectedDate = ds;
-      renderAll();
-    }
-
-    function renderSelectedDay() {
-      document.getElementById("selectedDateLabel").textContent = selectedDate;
-      renderDoseList(document.getElementById("selectedDayMeds"), selectedDate);
-
-      const prnList = state.prnLogs.filter(p => p.date === selectedDate);
-      document.getElementById("selectedDayPrnList").innerHTML = prnList.length
-        ? prnList.map(p => {
-            const med = state.meds.find(m => m.id === p.medId);
-            return `
-              <div class="log-item">
-                <div>
-                  <strong>${p.time}</strong> ${escapeHtml(med ? med.name : "頓服")}
-                  ${p.symptom ? `<div class="muted">${escapeHtml(p.symptom)}</div>` : ""}
-                </div>
-                <button class="danger" onclick="deletePrnLog('${p.id}')">削除</button>
-              </div>
-            `;
-          }).join("")
-        : `<div class="muted">頓服の記録はありません</div>`;
-
-      const bpList = state.bpLogs.filter(b => b.date === selectedDate);
-      document.getElementById("selectedDayBpList").innerHTML = bpList.length
-        ? bpList.map(b => `
-            <div class="log-item">
-              <div>
-                <strong>${escapeHtml(b.period)}（${b.time}）</strong>：
-                <span>${b.sys} / ${b.dia} mmHg</span>
-                ${b.pulse ? `<span class="muted"> / 脈拍 ${b.pulse}</span>` : ""}
-                ${b.memo ? `<div class="muted">${escapeHtml(b.memo)}</div>` : ""}
-              </div>
-              <button class="danger" onclick="deleteBpRecord('${b.id}')">削除</button>
-            </div>
-          `).join("")
-        : `<div class="muted">この日の血圧記録はありません</div>`;
-    }
-
-    function renderHospitals() {
-      const sorted = [...state.hospitals].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-      document.getElementById("hospitalList").innerHTML = sorted.length
-        ? sorted.map(h => `
-            <div class="log-item">
-              <div>
-                <strong>${h.date} ${h.time}</strong> - ${escapeHtml(h.name)}
-                ${h.note ? `<div class="muted">${escapeHtml(h.note)}</div>` : ""}
-              </div>
-              <button class="danger" onclick="deleteHospitalEvent('${h.id}')">削除</button>
-            </div>
-          `).join("")
-        : `<div class="muted">登録された通院予定はありません</div>`;
+      document.getElementById("calGrid").innerHTML = html;
     }
 
     function renderMedConfig() {
       document.getElementById("medConfigArea").innerHTML = state.meds.map(m => `
-        <div class="log-item">
-          <div style="flex:1;">
-            <div class="form-row" style="margin-bottom:4px;">
+        <div class="list-row" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" value="${escapeAttr(m.name)}" onchange="updateMedField('${m.id}', 'name', this.value)" />
+            <button type="button" class="btn-danger" onclick="deleteMed('${m.id}')">削除</button>
+          </div>
+          <div class="form-grid-3" style="margin-top:5px; margin-bottom:0;">
+            ${!m.isPrn ? `
               <div>
-                <label class="muted">薬の名前</label>
-                <input type="text" value="${escapeAttr(m.name)}" onchange="updateMedField('${m.id}', 'name', this.value)" />
-              </div>
-              ${!m.isPrn ? `
-                <div>
-                  <label class="muted">朝（錠）</label>
-                  <input type="number" min="0" value="${m.morningDose}" onchange="updateMedField('${m.id}', 'morningDose', this.value)" />
-                </div>
-                <div>
-                  <label class="muted">夜（錠）</label>
-                  <input type="number" min="0" value="${m.eveningDose}" onchange="updateMedField('${m.id}', 'eveningDose', this.value)" />
-                </div>
-              ` : `<div><label class="muted">区分</label><div class="muted">頓服薬</div></div>`}
-              <div>
-                <label class="muted">在庫数（錠）</label>
-                <input type="number" min="0" value="${m.stock}" onchange="updateMedField('${m.id}', 'stock', this.value)" />
+                <span class="muted">朝（錠）</span>
+                <input type="number" min="0" value="${m.morningDose}" onchange="updateMedField('${m.id}', 'morningDose', this.value)" />
               </div>
               <div>
-                <label class="muted">残量アラート</label>
-                <input type="number" min="0" value="${m.threshold}" onchange="updateMedField('${m.id}', 'threshold', this.value)" />
+                <span class="muted">夜（錠）</span>
+                <input type="number" min="0" value="${m.eveningDose}" onchange="updateMedField('${m.id}', 'eveningDose', this.value)" />
               </div>
+            ` : `<div><span class="muted">区分</span><div style="padding:5px 0; font-size:0.78rem; font-weight:700;">頓服</div></div><div></div>`}
+            <div>
+              <span class="muted">在庫（錠）</span>
+              <input type="number" min="0" value="${m.stock}" onchange="updateMedField('${m.id}', 'stock', this.value)" />
             </div>
           </div>
         </div>
       `).join("");
     }
 
-    function renderBpSummary() {
+    function renderBpHistory() {
       const periods = ["朝", "昼", "夜"];
-      const parts = periods.map(p => {
+      document.getElementById("bpAvgGrid").innerHTML = periods.map(p => {
         const list = state.bpLogs.filter(b => b.period === p);
-        if (!list.length) return `${p}: -`;
-        const avgSys = Math.round(list.reduce((s, x) => s + x.sys, 0) / list.length);
-        const avgDia = Math.round(list.reduce((s, x) => s + x.dia, 0) / list.length);
-        return `${p}: ${avgSys}/${avgDia} (${list.length}件)`;
-      });
-      document.getElementById("bpSummaryArea").textContent = "平均血圧 → " + parts.join(" / ");
+        if (!list.length) return `<div class="avg-card"><span class="muted">${p}平均</span><strong>-</strong></div>`;
+        const sys = Math.round(list.reduce((s, x) => s + x.sys, 0) / list.length);
+        const dia = Math.round(list.reduce((s, x) => s + x.dia, 0) / list.length);
+        return `<div class="avg-card"><span class="muted">${p}平均 (${list.length}件)</span><strong>${sys}/${dia}</strong></div>`;
+      }).join("");
+
+      const sorted = [...state.bpLogs].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+      document.getElementById("bpHistoryList").innerHTML = sorted.length
+        ? sorted.map(b => `
+            <div class="list-row">
+              <div>
+                <strong>${b.date} ${b.period}（${b.time}）</strong>
+                <span>${b.sys}/${b.dia} mmHg</span>
+                ${b.pulse ? `<span class="muted"> ・ 脈拍${b.pulse}</span>` : ""}
+                ${b.memo ? `<div class="muted">${escapeHtml(b.memo)}</div>` : ""}
+              </div>
+              <button type="button" class="btn-danger" onclick="deleteBpRecord('${b.id}')">削除</button>
+            </div>
+          `).join("")
+        : `<div class="muted">血圧の記録はまだありません</div>`;
+    }
+
+    function renderHospitals() {
+      const sorted = [...state.hospitals].sort((a, b) => (a.date + a.time).localeCompare(b.date + a.time));
+      document.getElementById("hospitalList").innerHTML = sorted.length
+        ? sorted.map(h => `
+            <div class="list-row">
+              <div>
+                <strong>${h.date} ${h.time}</strong> ・ ${escapeHtml(h.name)}
+                ${h.note ? `<div class="muted">${escapeHtml(h.note)}</div>` : ""}
+              </div>
+              <button type="button" class="btn-danger" onclick="deleteHospitalEvent('${h.id}')">削除</button>
+            </div>
+          `).join("")
+        : `<div class="muted">登録された通院予定はありません</div>`;
     }
 
     function renderAlerts() {
-      const lowMeds = state.meds.filter(m => Number(m.stock || 0) <= Number(m.threshold || 0));
-      const el = document.getElementById("lowStockAlert");
-      if (lowMeds.length > 0) {
-        el.style.display = "inline-block";
-        el.textContent = "残量少: " + lowMeds.map(m => `${m.name}(残${m.stock}錠)`).join("、");
+      const lows = state.meds.filter(m => Number(m.stock || 0) <= Number(m.threshold || 0));
+      const banner = document.getElementById("lowStockBanner");
+      if (lows.length > 0) {
+        banner.style.display = "flex";
+        banner.textContent = "残量少: " + lows.map(m => `${m.name}（残${m.stock}錠）`).join("、");
       } else {
-        el.style.display = "none";
+        banner.style.display = "none";
       }
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
     }
 
     function renderAll() {
-      const t = todayStr();
-      document.getElementById("todayLabel").textContent = t;
-      renderDoseList(document.getElementById("todayMedArea"), t);
-
-      const prnSelect = document.getElementById("prnMedSelect");
-      const prnMeds = state.meds.filter(m => m.isPrn);
-      prnSelect.innerHTML = prnMeds.map(m => `<option value="${m.id}">${escapeHtml(m.name)}（残${m.stock}錠）</option>`).join("");
-
-      renderCalendar();
-      renderSelectedDay();
-      renderHospitals();
-      renderMedConfig();
-      renderBpSummary();
       renderAlerts();
+      renderDoseBlocks();
+      renderPrnAndCalendar();
+      renderMedConfig();
+      renderBpHistory();
+      renderHospitals();
     }
 
-    document.getElementById("bpDate").value = todayStr();
     document.getElementById("bpTime").value = nowTimeStr();
     document.getElementById("prnTime").value = nowTimeStr();
     document.getElementById("hospDate").value = todayStr();
