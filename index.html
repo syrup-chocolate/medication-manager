@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>おくすり＆通院・血圧手帳</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%230f766e%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2256%22%20fill%3D%22%231aa396%22%2F%3E%3Cg%20transform%3D%22translate(90%2090)%20rotate(-40)%22%3E%3Crect%20x%3D%22-42%22%20y%3D%22-20%22%20width%3D%2284%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22-20%22%20x2%3D%220%22%20y2%3D%2220%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%223.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%230f766e%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2256%22%20fill%3D%22%231aa396%22%2F%3E%3Cg%20transform%3D%22translate(90%2090)%20rotate(-40)%22%3E%3Crect%20x%3D%22-42%22%20y%3D%22-20%22%20width%3D%2284%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22-20%22%20x2%3D%220%22%20y2%3D%2220%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%223.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
   <style>
     :root {
       --bg: #f5f7f8;
@@ -837,7 +839,6 @@
           doses[t.key] = Math.max(0, Number(m.doses[t.key] || 0));
         });
       }
-      // 過去データ（morningDose / noonDose / eveningDose）からの移行対応
       if (m && Number(m.morningDose || 0) > 0 && doses.after_breakfast === 0) {
         doses.after_breakfast = Number(m.morningDose);
       }
