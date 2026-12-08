@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>おくすり＆通院・血圧手帳</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNTYiIGZpbGw9IiMxYWEzOTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MCA5MCkgcm90YXRlKC00MCkiPjxyZWN0IHg9Ii00MiIgeT0iLTIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9IjIwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMy41Ii8+PC9nPjwvc3ZnPg==" />
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNTYiIGZpbGw9IiMxYWEzOTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MCA5MCkgcm90YXRlKC00MCkiPjxyZWN0IHg9Ii00MiIgeT0iLTIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9IjIwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMy41Ii8+PC9nPjwvc3ZnPg==" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNTYiIGZpbGw9IiMxYWEzOTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MCA5MCkgcm90YXRlKC00MCkiPjxyZWN0IHg9Ii00MiIgeT0iLTIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9IjIwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMy41Ii8+PC9nPjwvc3ZnPg==" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNTYiIGZpbGw9IiMxYWEzOTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MCA5MCkgcm90YXRlKC00MCkiPjxyZWN0IHg9Ii00MiIgeT0iLTIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIwIiB5MT0iLTIwIiB4Mj0iMCIgeTI9IjIwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMy41Ii8+PC9nPjwvc3ZnPg==" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #f5f7f8;
@@ -19,6 +21,7 @@
       --noon-bg: #eef7ff;
       --evening-bg: #f2f0fb;
       --bedtime-bg: #eef2ff;
+      --prn-bg: #f5f3ff;
       --bp-bg: #fdf4f7;
       --bp-accent: #d6336c;
       --bp-pill: #5b5ce6;
@@ -40,10 +43,9 @@
       color: var(--text);
       font-size: 14px;
       line-height: 1.35;
-      padding-bottom: 28px;
+      padding-bottom: 32px;
     }
 
-    /* ヘッダー＆タブ（コンパクト化） */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -119,7 +121,6 @@
       flex-shrink: 0;
     }
 
-    /* メイン領域 */
     main {
       max-width: 520px;
       margin: 8px auto 0;
@@ -149,7 +150,16 @@
       justify-content: space-between;
     }
 
-    /* 服薬グループカード（コンパクト） */
+    .status-banner {
+      background: #eef7ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
     .dose-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -170,6 +180,7 @@
     .dose-header.tone-noon    { background: var(--noon-bg); }
     .dose-header.tone-evening { background: var(--evening-bg); }
     .dose-header.tone-bedtime { background: var(--bedtime-bg); }
+    .dose-header.tone-prn     { background: var(--prn-bg); }
 
     .dose-title-wrap {
       display: flex;
@@ -231,6 +242,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .chk-box {
@@ -262,6 +275,34 @@
       margin-top: 1px;
     }
 
+    .med-note-preview {
+      font-size: 0.7rem;
+      color: #475569;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .med-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .info-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .stock-pill {
       background: #f1f5f9;
       color: #475569;
@@ -277,7 +318,6 @@
       color: var(--danger);
     }
 
-    /* 血圧クイック入力（コンパクト） */
     .section-head {
       display: flex;
       align-items: center;
@@ -409,7 +449,6 @@
       outline: none;
     }
 
-    /* 汎用カード・フォーム・カレンダー */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -423,7 +462,7 @@
       font-weight: 800;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 6px 8px;
       border: 1px solid var(--border);
@@ -431,6 +470,12 @@
       font-size: 0.82rem;
       font-family: inherit;
       background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.4;
     }
 
     .btn-primary {
@@ -443,6 +488,20 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-sub {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .btn-danger {
@@ -493,6 +552,13 @@
       padding: 4px 6px;
       text-align: right;
       font-weight: 700;
+    }
+
+    .scan-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
     }
 
     .cal-header {
@@ -610,6 +676,32 @@
       font-size: 0.86rem;
       margin-top: 1px;
     }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
   </style>
 </head>
 <body>
@@ -659,6 +751,7 @@
 
   <main>
     <div id="lowStockBanner" class="alert-banner" style="display:none;"></div>
+    <div id="ocrStatusBanner" class="status-banner" style="display:none;"></div>
 
     <!-- タブ1: 今日・カレンダー -->
     <section id="view-today" class="view-section active">
@@ -669,6 +762,31 @@
 
       <!-- 時間帯別の服薬カード -->
       <div id="doseBlocksArea" style="display:grid; gap:9px;"></div>
+
+      <!-- 鎮痛剤・頓服薬 一覧＆クイック記録 -->
+      <div class="dose-card">
+        <div class="dose-header tone-prn">
+          <div class="dose-title-wrap">
+            <span>鎮痛剤・頓服薬（在庫・説明）</span>
+          </div>
+          <span class="dose-count" id="prnCountBadge"></span>
+        </div>
+        <div class="dose-body">
+          <div id="prnStockOverview"></div>
+          <div style="border-top:1px dashed var(--border); padding-top:6px; margin-top:2px;">
+            <div class="muted" style="margin-bottom:4px; font-weight:700;">頓服を服用記録（<span id="prnDateLabel"></span>）</div>
+            <div class="form-grid-2">
+              <select id="prnMedSelect"></select>
+              <input type="time" id="prnTime" />
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
+              <input type="text" id="prnSymptom" placeholder="症状・メモ（例: 頭痛）" />
+              <button type="button" class="btn-primary" style="width:auto; white-space:nowrap; padding:6px 12px;" onclick="addPrnLog()">追加</button>
+            </div>
+            <div id="selectedDayPrnList"></div>
+          </div>
+        </div>
+      </div>
 
       <!-- 血圧クイック入力 -->
       <div>
@@ -735,47 +853,58 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
-
-      <!-- 頓服記録（コンパクト） -->
-      <div class="card">
-        <h3>頓服薬の記録（<span id="prnDateLabel"></span>）</h3>
-        <div class="form-grid-2">
-          <select id="prnMedSelect"></select>
-          <input type="time" id="prnTime" />
-        </div>
-        <div style="display:flex; gap:6px; margin-bottom:6px;">
-          <input type="text" id="prnSymptom" placeholder="症状・メモ（例: 頭痛）" />
-          <button type="button" class="btn-primary" style="width:auto; white-space:nowrap; padding:6px 12px;" onclick="addPrnLog()">追加</button>
-        </div>
-        <div id="selectedDayPrnList"></div>
-      </div>
     </section>
 
     <!-- タブ2: 薬・在庫管理 -->
     <section id="view-meds" class="view-section">
       <div class="card">
-        <h3>登録中の薬・服用時間帯・在庫数</h3>
+        <h3>登録中の薬・服用時間帯・在庫・効能説明</h3>
         <div id="medConfigArea"></div>
       </div>
 
       <div class="card">
-        <h3>新しい薬を追加</h3>
+        <h3>新しい薬（定期薬・鎮痛剤/頓服薬）を追加</h3>
         <div class="form-grid-2">
-          <input type="text" id="newMedName" placeholder="薬の名前（例: 薬E）" />
+          <input type="text" id="newMedName" placeholder="薬の名前（例: ロキソニン）" />
           <select id="newMedType" onchange="toggleNewMedDoseInputs()">
             <option value="regular">定期薬（時間帯ごとに指定）</option>
-            <option value="prn">頓服薬</option>
+            <option value="prn">鎮痛剤・頓服薬</option>
           </select>
         </div>
         <div id="newMedTimingWrap">
           <div class="muted" style="margin-bottom:4px;">飲む時間帯と錠数を入力（飲まない時間帯は 0 のまま）</div>
           <div class="timing-grid" id="newMedTimingGrid"></div>
         </div>
-        <div style="margin-bottom:8px;">
+        <div style="margin-bottom:6px;">
           <span class="muted">初期在庫数（錠）</span>
-          <input type="number" id="newMedStock" min="0" value="30" placeholder="在庫数" />
+          <input type="number" id="newMedStock" min="0" value="20" placeholder="在庫数" />
+        </div>
+        <div style="margin-bottom:6px;">
+          <span class="muted">効能・説明メモ（手入力または下のカメラ/PDFから読込）</span>
+          <textarea id="newMedInfo" placeholder="例: 頭痛・腰痛・発熱時の頓服。1回1錠、空腹時は避ける。"></textarea>
+          <div class="scan-bar">
+            <button type="button" class="btn-sub" onclick="triggerScan('new', 'camera')">📷 カメラで読込</button>
+            <button type="button" class="btn-sub" onclick="triggerScan('new', 'image')">🖼️ 画像から読込</button>
+            <button type="button" class="btn-sub" onclick="triggerScan('new', 'pdf')">📄 PDFから読込</button>
+          </div>
         </div>
         <button type="button" class="btn-primary" onclick="addNewMed()">薬を追加する</button>
+      </div>
+
+      <div class="card">
+        <h3>データのバックアップ・復元</h3>
+        <div class="muted" style="margin-bottom:8px;">
+          機種変更やデータ消失に備えて、薬の設定・説明・服薬履歴・血圧・通院予定をファイルに保存できます。
+        </div>
+        <div class="form-grid-2" style="margin-bottom:0;">
+          <button type="button" class="btn-sub" style="justify-content:center; padding:8px;" onclick="exportBackupData()">
+            📤 バックアップ保存
+          </button>
+          <button type="button" class="btn-sub" style="justify-content:center; padding:8px;" onclick="triggerRestoreBackup()">
+            📥 ファイルから復元
+          </button>
+        </div>
+        <input type="file" id="backupFileInput" accept="application/json,.json" style="display:none;" onchange="importBackupData(this)" />
       </div>
     </section>
 
@@ -813,7 +942,37 @@
     </section>
   </main>
 
+  <!-- 効能・説明 閲覧＆編集モーダル -->
+  <div id="infoModal" class="modal-backdrop" onclick="closeInfoModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <strong id="modalMedTitle" style="font-size:0.95rem;"></strong>
+        <button type="button" class="now-btn" onclick="closeInfoModal()">閉じる</button>
+      </div>
+      <div class="muted" id="modalMedStockText" style="margin-bottom:6px;"></div>
+      <textarea id="modalMedInfoText" placeholder="効能・服用上の注意・説明を記入してください"></textarea>
+      <div class="scan-bar">
+        <button type="button" class="btn-sub" onclick="triggerScan('modal', 'camera')">📷 カメラで読込</button>
+        <button type="button" class="btn-sub" onclick="triggerScan('modal', 'image')">🖼️ 画像から読込</button>
+        <button type="button" class="btn-sub" onclick="triggerScan('modal', 'pdf')">📄 PDFから読込</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button type="button" class="btn-primary" onclick="saveModalMedInfo()">説明を保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 読込用 非表示インプット -->
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFileInput(this)" />
+  <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleFileInput(this)" />
+  <input type="file" id="pdfInput" accept="application/pdf" style="display:none;" onchange="handleFileInput(this)" />
+
   <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const STORAGE_KEY = "med_bp_hosp_notebook_v1";
 
     const TIMINGS = [
@@ -855,7 +1014,8 @@
         doses,
         stock: Math.max(0, Number(m.stock || 0)),
         threshold: Math.max(0, Number(m.threshold ?? (m.isPrn ? 5 : 7))),
-        isPrn: !!m.isPrn
+        isPrn: !!m.isPrn,
+        info: typeof m.info === "string" ? m.info : ""
       };
     }
 
@@ -872,11 +1032,11 @@
     function defaultState() {
       return {
         meds: [
-          normalizeMed({ id: "medA", name: "薬A", doses: { after_breakfast: 1, after_dinner: 1 }, stock: 30, threshold: 7, isPrn: false }),
-          normalizeMed({ id: "medB", name: "薬B", doses: { after_breakfast: 1 }, stock: 14, threshold: 7, isPrn: false }),
-          normalizeMed({ id: "medC", name: "薬C", doses: { after_breakfast: 1 }, stock: 14, threshold: 7, isPrn: false }),
-          normalizeMed({ id: "medD", name: "薬D", doses: { after_dinner: 1 }, stock: 16, threshold: 7, isPrn: false }),
-          normalizeMed({ id: "prn1", name: "鎮痛剤", doses: {}, stock: 20, threshold: 5, isPrn: true })
+          normalizeMed({ id: "medA", name: "薬A", doses: { after_breakfast: 1, after_dinner: 1 }, stock: 30, threshold: 7, isPrn: false, info: "" }),
+          normalizeMed({ id: "medB", name: "薬B", doses: { after_breakfast: 1 }, stock: 14, threshold: 7, isPrn: false, info: "" }),
+          normalizeMed({ id: "medC", name: "薬C", doses: { after_breakfast: 1 }, stock: 14, threshold: 7, isPrn: false, info: "" }),
+          normalizeMed({ id: "medD", name: "薬D", doses: { after_dinner: 1 }, stock: 16, threshold: 7, isPrn: false, info: "" }),
+          normalizeMed({ id: "prn1", name: "鎮痛剤A", doses: {}, stock: 20, threshold: 5, isPrn: true, info: "" })
         ],
         taken: {},
         prnLogs: [],
@@ -890,6 +1050,8 @@
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
     let currentBpPeriod = "夜";
+    let modalMedId = null;
+    let activeScanTarget = null;
 
     function loadState() {
       try {
@@ -1075,6 +1237,139 @@
       saveState();
     }
 
+    function updateMedInfo(id, val) {
+      const med = state.meds.find(m => m.id === id);
+      if (!med) return;
+      med.info = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function openInfoModal(medId, event) {
+      if (event) event.stopPropagation();
+      const med = state.meds.find(m => m.id === medId);
+      if (!med) return;
+      modalMedId = medId;
+      document.getElementById("modalMedTitle").textContent = `${med.name} の効能・説明`;
+      document.getElementById("modalMedStockText").textContent =
+        `区分: ${med.isPrn ? "鎮痛剤・頓服薬" : "定期薬"} / 在庫: ${med.stock}錠`;
+      document.getElementById("modalMedInfoText").value = med.info || "";
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeInfoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById("infoModal").classList.remove("open");
+      modalMedId = null;
+    }
+
+    function saveModalMedInfo() {
+      if (!modalMedId) return;
+      const med = state.meds.find(m => m.id === modalMedId);
+      if (!med) return;
+      med.info = document.getElementById("modalMedInfoText").value;
+      saveState();
+      closeInfoModal();
+    }
+
+    function triggerScan(target, mode) {
+      activeScanTarget = target;
+      const inputId = mode === "camera" ? "cameraInput" : mode === "pdf" ? "pdfInput" : "imageInput";
+      const inp = document.getElementById(inputId);
+      inp.value = "";
+      inp.click();
+    }
+
+    function setOcrStatus(msg, isError) {
+      const banner = document.getElementById("ocrStatusBanner");
+      if (!msg) {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "block";
+      banner.style.background = isError ? "#fee2e2" : "#eef7ff";
+      banner.style.borderColor = isError ? "#fecaca" : "#bae6fd";
+      banner.style.color = isError ? "#dc2626" : "#0369a1";
+      banner.textContent = msg;
+    }
+
+    async function extractTextFromImageFile(file) {
+      if (!window.Tesseract) {
+        throw new Error("文字認識ライブラリの読み込みに失敗しました。通信環境をご確認ください。");
+      }
+      setOcrStatus("画像から文字を読み取り中（初回は辞書取得に少し時間がかかります）...", false);
+      const res = await Tesseract.recognize(file, "jpn+eng");
+      return (res && res.data && res.data.text ? res.data.text : "").trim();
+    }
+
+    async function extractTextFromPdfFile(file) {
+      if (!window.pdfjsLib) {
+        throw new Error("PDF読み込みライブラリの読み込みに失敗しました。");
+      }
+      setOcrStatus("PDFから文字を抽出中...", false);
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      let fullText = "";
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageText = content.items.map(it => it.str).join(" ").trim();
+        if (pageText) {
+          fullText += (fullText ? "\n" : "") + pageText;
+        } else if (window.Tesseract) {
+          setOcrStatus(`スキャンPDF（${i}/${pdf.numPages}ページ）を画像OCRで読込中...`, false);
+          const viewport = page.getViewport({ scale: 1.5 });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const dataUrl = canvas.toDataURL("image/png");
+          const ocr = await Tesseract.recognize(dataUrl, "jpn+eng");
+          if (ocr && ocr.data && ocr.data.text) {
+            fullText += (fullText ? "\n" : "") + ocr.data.text.trim();
+          }
+        }
+      }
+      return fullText.trim();
+    }
+
+    function appendExtractedTextToTarget(extracted) {
+      const clean = extracted.replace(/\n{3,}/g, "\n\n").trim();
+      const textarea = activeScanTarget === "modal"
+        ? document.getElementById("modalMedInfoText")
+        : document.getElementById("newMedInfo");
+
+      if (!textarea) return;
+      textarea.value = textarea.value.trim()
+        ? `${textarea.value.trim()}\n\n${clean}`
+        : clean;
+    }
+
+    async function handleFileInput(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      try {
+        let extracted = "";
+        if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+          extracted = await extractTextFromPdfFile(file);
+        } else {
+          extracted = await extractTextFromImageFile(file);
+        }
+
+        if (!extracted) {
+          setOcrStatus("文字を検出できませんでした。明るい場所で撮り直すか、手入力でお試しください。", true);
+          return;
+        }
+        appendExtractedTextToTarget(extracted);
+        setOcrStatus("文字の読み込みが完了しました。内容を確認・調整して保存してください。", false);
+        setTimeout(() => setOcrStatus("", false), 4500);
+      } catch (err) {
+        setOcrStatus(`読み込みエラー: ${err.message || "処理に失敗しました"}`, true);
+      }
+    }
+
     function initNewMedTimingGrid() {
       document.getElementById("newMedTimingGrid").innerHTML = TIMINGS.map((t, idx) => `
         <div class="timing-cell">
@@ -1103,6 +1398,7 @@
         });
       }
       const stock = Math.max(0, Number(document.getElementById("newMedStock").value || 0));
+      const info = document.getElementById("newMedInfo").value.trim();
 
       state.meds.push({
         id: "med_" + Date.now(),
@@ -1110,10 +1406,12 @@
         doses,
         stock,
         threshold: isPrn ? 5 : 7,
-        isPrn
+        isPrn,
+        info
       });
 
       document.getElementById("newMedName").value = "";
+      document.getElementById("newMedInfo").value = "";
       initNewMedTimingGrid();
       saveState();
     }
@@ -1122,6 +1420,55 @@
       if (!confirm("この薬をリストから削除しますか？")) return;
       state.meds = state.meds.filter(m => m.id !== id);
       saveState();
+    }
+
+    function exportBackupData() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `okusuri-backup-${todayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerRestoreBackup() {
+      const inp = document.getElementById("backupFileInput");
+      inp.value = "";
+      inp.click();
+    }
+
+    function importBackupData(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.meds)) {
+            alert("正しいバックアップファイルではありません。");
+            return;
+          }
+          if (!confirm("現在のデータを上書きしてバックアップから復元しますか？")) {
+            return;
+          }
+          const base = defaultState();
+          state = {
+            ...base,
+            ...parsed,
+            meds: parsed.meds.map(normalizeMed)
+          };
+          saveState();
+          alert("データの復元が完了しました。");
+        } catch {
+          alert("ファイルの読み込みに失敗しました。");
+        }
+      };
+      reader.readAsText(file);
     }
 
     function moveMonth(delta) {
@@ -1151,18 +1498,23 @@
             const dose = Number(m.doses[t.key] || 0);
             const checked = !!(dayTaken[t.key] && dayTaken[t.key][m.id]);
             const isLow = Number(m.stock) <= Number(m.threshold);
+            const firstLine = (m.info || "").split("\n")[0].trim();
             return `
               <div class="med-item ${checked ? "checked" : ""}" onclick="toggleDose('${selectedDate}', '${t.key}', '${m.id}')">
                 <div class="med-left">
                   <div class="chk-box">
                     ${checked ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
                   </div>
-                  <div>
+                  <div style="min-width:0;">
                     <div class="med-name">${escapeHtml(m.name)}</div>
                     <div class="med-sub">${t.label} ${dose}錠</div>
+                    ${firstLine ? `<div class="med-note-preview">説明: ${escapeHtml(firstLine)}</div>` : ""}
                   </div>
                 </div>
-                <span class="stock-pill ${isLow ? "low" : ""}">残 ${m.stock}錠</span>
+                <div class="med-right">
+                  <button type="button" class="info-mini-btn" onclick="openInfoModal('${m.id}', event)">説明</button>
+                  <span class="stock-pill ${isLow ? "low" : ""}">残 ${m.stock}錠</span>
+                </div>
               </div>
             `;
           }).join("");
@@ -1197,8 +1549,29 @@
       document.getElementById("activeDateHeading").textContent = `選択日: ${selectedDate}`;
       document.getElementById("prnDateLabel").textContent = selectedDate;
 
-      const prnSelect = document.getElementById("prnMedSelect");
       const prnMeds = state.meds.filter(m => m.isPrn);
+      document.getElementById("prnCountBadge").textContent = `${prnMeds.length}種`;
+
+      document.getElementById("prnStockOverview").innerHTML = prnMeds.length
+        ? `<div style="display:grid; gap:5px; margin-bottom:4px;">${prnMeds.map(m => {
+            const isLow = Number(m.stock) <= Number(m.threshold);
+            const firstLine = (m.info || "").split("\n")[0].trim();
+            return `
+              <div class="list-row" style="margin-bottom:0;">
+                <div style="min-width:0; flex:1;">
+                  <strong>${escapeHtml(m.name)}</strong>
+                  ${firstLine ? `<div class="med-note-preview">${escapeHtml(firstLine)}</div>` : ""}
+                </div>
+                <div class="med-right">
+                  <button type="button" class="info-mini-btn" onclick="openInfoModal('${m.id}', event)">説明</button>
+                  <span class="stock-pill ${isLow ? "low" : ""}">残 ${m.stock}錠</span>
+                </div>
+              </div>
+            `;
+          }).join("")}</div>`
+        : `<div class="muted">頓服薬は未登録です</div>`;
+
+      const prnSelect = document.getElementById("prnMedSelect");
       prnSelect.innerHTML = prnMeds.map(m => `<option value="${m.id}">${escapeHtml(m.name)}（残${m.stock}錠）</option>`).join("");
 
       const prnList = state.prnLogs.filter(p => p.date === selectedDate);
@@ -1215,7 +1588,7 @@
               </div>
             `;
           }).join("")
-        : `<div class="muted">頓服記録なし</div>`;
+        : `<div class="muted">この日の頓服記録はありません</div>`;
 
       renderCalendar();
     }
@@ -1282,10 +1655,17 @@
                 </div>
               `).join("")}
             </div>
-          ` : `<div class="muted" style="margin:6px 0 4px;">区分: 頓服薬</div>`}
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          ` : `<div class="muted" style="margin:6px 0 4px;">区分: 鎮痛剤・頓服薬</div>`}
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
             <span class="muted">在庫数（錠）</span>
             <input type="number" min="0" value="${m.stock}" style="width:90px; text-align:right; font-weight:700;" onchange="updateMedStock('${m.id}', this.value)" />
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3px;">
+              <span class="muted">効能・説明メモ</span>
+              <button type="button" class="info-mini-btn" onclick="openInfoModal('${m.id}', event)">📷/📄 読込・拡大</button>
+            </div>
+            <textarea onchange="updateMedInfo('${m.id}', this.value)" placeholder="効能や説明を入力">${escapeHtml(m.info || "")}</textarea>
           </div>
         </div>
       `).join("");
